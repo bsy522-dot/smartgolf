@@ -390,7 +390,16 @@
 
   function buildWelcome() {
     if ($('sg44Welcome')) return;
+    /* 한 번 보고 닫았거나, 사용법을 열어 봤거나, 이미 2번 보여 줬으면 다시 띄우지 않는다.
+     * (닫기 버튼을 안 누르고 그냥 쓰는 사람에게 매번 뜨던 문제 — 2026-11-28 점검) */
+    var VIEWS_KEY = 'sg_welcome_views';
+    function markSeen() { try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) {} }
     try { if (localStorage.getItem(WELCOME_KEY)) return; } catch (e) {}
+    try {
+      var views = parseInt(localStorage.getItem(VIEWS_KEY) || '0', 10) || 0;
+      if (views >= 2) { markSeen(); return; }
+      localStorage.setItem(VIEWS_KEY, String(views + 1));
+    } catch (e) {}
     var results = document.querySelector('.results-section');
     if (!results || !results.parentNode) return;
 
@@ -417,12 +426,13 @@
     var tips = $('sg44WelcomeTips');
     var more = $('sg44WelcomeMore');
     more.addEventListener('click', function () {
+      markSeen();
       var open = !tips.hidden;
       tips.hidden = open;
       more.textContent = open ? '사용법 보기' : '접기';
     });
     $('sg44WelcomeClose').addEventListener('click', function () {
-      try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) {}
+      markSeen();
       if (box.parentNode) box.parentNode.removeChild(box);
     });
   }
