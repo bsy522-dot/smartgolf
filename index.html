@@ -244,6 +244,9 @@ body { font-family: 'Segoe UI', -apple-system, sans-serif; background: var(--bg)
   cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center;
   gap: 4px; text-decoration: none;
 }
+.card-btn { word-break: keep-all; overflow-wrap: normal; text-align: center; white-space: nowrap; flex: 1 1 auto; }
+.card-actions { flex-wrap: wrap; }
+.badge-closed { background: #fdecea; color: #b71c1c; font-weight: 700; }
 .btn-naver { background: #e8f5e9; color: var(--primary); }
 .btn-naver:hover { background: var(--primary); color: white; }
 .btn-kakao { background: #fee500; color: #3c1e1e; }
@@ -868,7 +871,7 @@ body.sg44-tighter .results-header { margin-bottom: 2px; }
     <div class="logo"><i class="fas fa-golf-ball-tee"></i> Smart<span>Golf</span> <span style="font-size:10px;opacity:0.7;font-weight:400">v45.0</span></div>
     <div class="header-stats">
       <div class="header-stat"><i class="fas fa-flag"></i> <span id="total-count">571</span>개 골프장</div>
-      <div class="header-stat"><i class="fas fa-won-sign"></i> 실시간 가격</div>
+      <div class="header-stat"><i class="fas fa-won-sign"></i> 그린피 2026-03 기준</div>
       <div class="header-stat"><i class="fas fa-map-marker-alt"></i> GPS 거리계산</div>
     </div>
     <button class="header-btn-dash" id="dashBtn" title="마이 골프"><i class="fas fa-chart-pie"></i> 내정보</button>
@@ -1738,7 +1741,7 @@ function renderResults() {
       priceHTML = `<div class="card-price">
         ${c.weekday > 0 ? `<span class="price-tag"><span class="label">주중</span><span class="value weekday">${fmtPrice(c.weekday)}</span></span>` : ''}
         ${c.weekend > 0 ? `<span class="price-tag"><span class="label">주말</span><span class="value weekend">${fmtPrice(c.weekend)}</span></span>` : ''}
-        ${c.cart > 0 ? `<span class="price-tag"><span class="label">카트</span><span class="value">${fmtPrice(c.cart)}</span></span>` : ''}
+        ${c.cart > 0 ? `<span class="price-tag"><span class="label">카트(팀)</span><span class="value">${fmtPrice(c.cart)}</span></span>` : ''}
       </div>`;
     }
 
@@ -1752,7 +1755,7 @@ function renderResults() {
     } else if (c.d) {
       travelHTML = `<div class="card-travel"><span class="km"><i class="fas fa-road"></i> ${c.d}km (서울기준)</span></div>`;
     } else {
-      travelHTML = `<div class="card-travel"><span class="km km-unknown"><i class="fas fa-info-circle"></i> 거리 확인 중</span></div>`;
+      travelHTML = `<div class="card-travel"><span class="km km-unknown"><i class="fas fa-info-circle"></i> ${c.closed ? '폐업 ' + c.closed : '거리 미확인'}</span></div>`;
     }
 
     const favClass = isFav(c.n) ? 'active' : '';
@@ -1766,6 +1769,7 @@ function renderResults() {
       <div class="card-top"><div class="card-name">${c.disp || c.n}</div>${ratingHTML}</div>
       <div class="card-badges">
         ${c.r ? `<span class="badge badge-region">${c.r} ${c.c||''}</span>` : ''}
+        ${c.closed ? `<span class="badge badge-closed" title="폐업 확인일 ${c.closed}">폐업</span>` : ''}
         ${c.t ? `<span class="badge badge-type">${c.t}</span>` : ''}
         ${c.g ? `<span class="badge badge-grass">${c.g}</span>` : ''}
         ${c.h ? `<span class="badge badge-holes">${c.h}홀</span>` : ''}
@@ -1780,7 +1784,7 @@ function renderResults() {
         <a class="card-btn ${cardBookDirect ? 'btn-booking' : 'btn-searchlink'}" href="${cardBook}" target="_blank" rel="noopener" title="${cardBookDirect ? '골프장 공식 예약/홈페이지로 이동' : '이 앱에는 이 골프장의 공식 링크가 없어 네이버 검색으로 연결됩니다'}" onclick="event.stopPropagation()"><i class="fas ${cardBookDirect ? 'fa-calendar-check' : 'fa-search'}"></i> ${cardBookDirect ? '예약·홈페이지' : '네이버에서 찾기'}</a>
         <a class="card-btn btn-naver" href="https://map.naver.com/v5/search/${sq}" target="_blank" rel="noopener" title="네이버 지도로 이동" onclick="event.stopPropagation()"><i class="fas fa-map"></i> 네이버지도</a>
         <a class="card-btn btn-kakao" href="https://map.kakao.com/?q=${sq}" target="_blank" onclick="event.stopPropagation()"><i class="fas fa-location-dot"></i> 카카오</a>
-        ${c.p ? `<a class="card-btn btn-call" href="tel:${c.p.replace(/[^0-9-]/g,'')}" onclick="event.stopPropagation()"><i class="fas fa-phone"></i></a>` : ''}
+        ${c.p ? `<a class="card-btn btn-call" aria-label="${safeName} 전화 걸기" href="tel:${c.p.replace(/[^0-9-]/g,'')}" onclick="event.stopPropagation()"><i class="fas fa-phone"></i></a>` : ''}
       </div>
     </div>`;
   }).join('');
@@ -1878,6 +1882,8 @@ document.getElementById('viewMap').addEventListener('click', () => {
   document.getElementById('viewGrid').classList.remove('active');
   initMap();
   setTimeout(() => map.invalidateSize(), 100);
+  /* 지도는 카드 목록 아래에 있어서, 눌러도 안 보이면 반응이 없는 것처럼 느껴진다 → 지도 위치로 스크롤 (2026-11-30) */
+  setTimeout(() => { const ms = document.getElementById('map-section'); if (ms) ms.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 150);
 });
 document.getElementById('viewGrid').addEventListener('click', () => {
   document.getElementById('map-section').style.display = 'none';
@@ -1901,8 +1907,8 @@ function showDetail(c) {
           <div class="modal-price-card"><div class="label">공휴일</div><div class="amount hd">${fmtPriceFull(c.holiday || c.weekend)}</div></div>
         </div>
         ${(c.cart > 0 || c.caddie > 0) ? `<div class="modal-extra-costs">
-          ${c.cart > 0 ? `<span><i class="fas fa-car-side"></i> 카트비: ${fmtPriceFull(c.cart)}</span>` : ''}
-          ${c.caddie > 0 ? `<span><i class="fas fa-person"></i> 캐디비: ${fmtPriceFull(c.caddie)}</span>` : ''}
+          ${c.cart > 0 ? `<span><i class="fas fa-car-side"></i> 카트비(팀당): ${fmtPriceFull(c.cart)}</span>` : ''}
+          ${c.caddie > 0 ? `<span><i class="fas fa-person"></i> 캐디비(팀당): ${fmtPriceFull(c.caddie)}</span>` : ''}
         </div>` : ''}
       </div></div>`;
   }
@@ -2397,10 +2403,10 @@ function renderReviewSection(containerId, courseName) {
   html += '</div>';
   html += '<div class="review-form" id="reviewForm">';
   html += '<div class="review-stars" id="reviewStars">';
-  for (let i = 1; i <= 5; i++) html += '<button class="review-star" data-star="' + i + '">&#9733;</button>';
+  for (let i = 1; i <= 5; i++) html += '<button type="button" class="review-star" data-star="' + i + '" aria-label="' + i + '점">&#9733;</button>';
   html += '</div>';
   html += '<input class="review-input" id="reviewText" placeholder="한줄 리뷰를 남겨주세요..." maxlength="100" />';
-  html += '<button class="review-submit" id="reviewSubmit"><i class="fas fa-paper-plane"></i></button>';
+  html += '<button class="review-submit" id="reviewSubmit" type="button" aria-label="리뷰 등록"><i class="fas fa-paper-plane"></i></button>';
   html += '</div>';
   html += '<div class="review-list">';
   revs.slice(0, 10).forEach((r, i) => {
