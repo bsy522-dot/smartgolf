@@ -32,7 +32,13 @@ def data_tests():
     again, _ = clean_courses.clean(src)
     check("정리 다시 돌려도 같은 결과", again == d)
     txt = json.dumps(d, ensure_ascii=False)
-    check("무역회사 흔적 없음", not re.search(r"AP ?Global|에이피글로벌|apglobal|Elkamet|Nyloncraft|Brembo", txt, re.I))
+    # 회사·거래처 이름은 저장소에 적지 않는다 — 비공개 규칙 파일(LEAK_RULES)이 있을 때만 검사
+    rules = os.environ.get("LEAK_RULES", "")
+    if rules and os.path.isfile(rules):
+        blk = [r["re"] for r in json.load(open(rules, encoding="utf-8"))["rules"] if r["level"] == "block"]
+        check("유출 흔적 없음(비공개 규칙)", not any(re.search(p, txt) for p in blk))
+    else:
+        print("SKIP 유출 검사 — LEAK_RULES 없음(저장소 밖 규칙 파일)")
 
 
 def free_port():

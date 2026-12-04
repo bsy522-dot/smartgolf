@@ -757,7 +757,7 @@ function renderShareCard(roundData) {
   ctx.fillStyle = '#999';
   ctx.font = '14px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('smartgolf.app &middot; Powered by PRIME Holdings', W/2, cy+ch-25);
+  ctx.fillText('smartgolf.app', W/2, cy+ch-25);
 
   // Download
   document.getElementById('v7ShareDl').addEventListener('click', function(){

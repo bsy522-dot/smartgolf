@@ -1,4 +1,4 @@
-// SmartGolf v9.0 Patch - PRIME Holdings NEXTERA+PRISM
+// SmartGolf v9.0 Patch
 // 핸디캡계산기+코스비교+골프퀴즈20문+일일팁+출석시스템+업적30개+공유카드+골프역사연표+스코어트렌드+연습메모
 (function(){
 'use strict';
@@ -623,7 +623,7 @@ function showShareCard(){
 
     ctx.fillStyle = 'rgba(255,255,255,0.5)';
     ctx.font = '12px system-ui, sans-serif';
-    ctx.fillText(today() + ' | SmartGolf v9.0 | PRIME Holdings', 30, 360);
+    ctx.fillText(today() + ' | SmartGolf', 30, 360);
 
     if(rounds.length > 0){
       const bestScore = Math.min(...rounds.map(r=>r.score));
