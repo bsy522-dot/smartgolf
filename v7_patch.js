@@ -227,7 +227,7 @@ function getSmartRecommendations(prefs) {
         else if(prefs.holes === '9' && c.h === 9) score += 10;
         else if(prefs.holes === '27+' && c.h >= 27) score += 10;
       }
-      if(prefs.type && c.t === prefs.type) score += 12;
+      if(prefs.type && (c.types||[c.t]).indexOf(prefs.type)>=0) score += 12;
     }
 
     return { course: c, score: score, reasons: reasons.slice(0,3) };

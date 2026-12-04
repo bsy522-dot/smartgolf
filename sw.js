@@ -3,19 +3,13 @@
    1) HTML에 패치 스크립트를 강제 주입하던 코드 제거 — index.html에서 정리한
       유령 스크립트(v10~v21)를 다시 꽂아 404를 만들고 있었다. 주입 없이 원문 그대로 준다.
    2) 신규 sg_round.js(GPS 라운드)를 자산 목록에 추가. */
-const CACHE_NAME = 'smartgolf-v57';
+const CACHE_NAME = 'smartgolf-v58';
 const ASSETS = [
   './',
   './index.html',
   './icons.css',
   './hub-back.js',
-  './features.js',
-  './v6_patch.js', './v7_patch.js', './v8_patch.js', './v9_patch.js',
-  './v22_patch.js', './v23_patch.js', './v24_patch.js', './v25_patch.js',
-  './v27_patch.js', './v29_patch.js', './v31_patch.js', './v32_patch.js',
-  './v33_patch.js', './v34_patch.js', './v35_patch.js', './v36_patch.js',
-  './v37_patch.js', './v38_patch.js', './v40_patch.js', './v41_patch.js',
-  './v42_patch.js', './sg_round.js', './v44_ui.js', './v45_privacy.js',
+  './app.bundle.js?v=20261204', './v45_privacy.js',
   './courses_enriched.json',
   './manifest.json'
 ];

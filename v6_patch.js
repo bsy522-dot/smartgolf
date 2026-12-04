@@ -266,8 +266,8 @@ $('rouletteSpin').addEventListener('click', function(){
   var data = (window.allCourses || []).filter(function(c){ return c && !c.closed; });
   var f = data.filter(function(c){
     switch(rouletteCondActive){
-      case 'public': return c.t === '대중제';
-      case 'member': return c.t === '회원제';
+      case 'public': return (c.types||[c.t]).indexOf('대중제')>=0;
+      case 'member': return (c.types||[c.t]).indexOf('회원제')>=0;
       case 'cheap': return c.weekday > 0 && c.weekday <= 100000;
       case 'big': return c.h >= 18;
       case 'near': return c._calcTime && c._calcTime <= 1;
