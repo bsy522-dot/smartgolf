@@ -256,7 +256,7 @@ function renderSmartRecommend() {
     '<div class="v7-section" id="v7SrResults"><h3>&#127942; 맞춤 추천 TOP 8</h3>' +
     recs.map(function(r, i){
       var c = r.course;
-      var priceStr = c.weekday > 0 ? Math.round(c.weekday/10000) + '만원' : '가격미정';
+      var priceStr = c.weekday > 0 ? Math.round(c.weekday/10000) + '만원' : '가격 미확인';
       return '<div class="sr-card" data-name="' + c.n.replace(/"/g,'&quot;') + '">' +
         '<div class="sr-rank">#' + (i+1) + ' 추천</div>' +
         '<div class="sr-name">' + c.n + '</div>' +
@@ -281,7 +281,7 @@ function renderSmartRecommend() {
       container.innerHTML = '<h3>&#127942; 맞춤 추천 TOP 8</h3>' +
         newRecs.map(function(r, i){
           var c = r.course;
-          var priceStr = c.weekday > 0 ? Math.round(c.weekday/10000) + '만원' : '가격미정';
+          var priceStr = c.weekday > 0 ? Math.round(c.weekday/10000) + '만원' : '가격 미확인';
           return '<div class="sr-card" data-name="' + c.n.replace(/"/g,'&quot;') + '">' +
             '<div class="sr-rank">#' + (i+1) + ' 추천</div>' +
             '<div class="sr-name">' + c.n + '</div>' +
@@ -1181,14 +1181,14 @@ function fixNullPrices() {
   var origFmtPriceFull = window.fmtPriceFull;
   if(origFmtPriceFull){
     window.fmtPriceFull = function(v){
-      if(!v || v <= 0) return '<span style="color:var(--text-muted);font-size:12px">문의 필요</span>';
+      if(!v || v <= 0) return '<span style="color:var(--text-muted);font-size:12px">가격 미확인</span>';
       return origFmtPriceFull(v);
     };
   }
   var origFmtPrice = window.fmtPrice;
   if(origFmtPrice){
     window.fmtPrice = function(v){
-      if(!v || v <= 0) return '문의';
+      if(!v || v <= 0) return '가격 미확인';
       return origFmtPrice(v);
     };
   }

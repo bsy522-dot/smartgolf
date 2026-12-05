@@ -340,7 +340,7 @@
       if (!card.querySelector('.card-price')) {
         var b = document.createElement('span');
         b.className = 'sg44-nobadge';
-        b.textContent = '그린피 미공개';
+        b.textContent = '가격 미확인';
         if (info) info.appendChild(b); else card.appendChild(b);
       }
       if (MIL.test(name)) {

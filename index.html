@@ -9,15 +9,15 @@
 <meta name="apple-mobile-web-app-title" content="SmartGolf">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
-<title>SmartGolf — 전국 571개 골프장 비교·GPS 라운드</title>
-<meta name="description" content="전국 571개 골프장을 공공데이터 기반으로 한 화면에서 비교합니다. 실좌표 기준 거리, 그린피, 홀수, 연락처, GPS 라운드 기록. 무료 PWA.">
+<title>SmartGolf — 전국 547개 골프장 비교·GPS 라운드</title>
+<meta name="description" content="전국 547개 골프장을 공공데이터 기반으로 한 화면에서 비교합니다. 실좌표 기준 거리, 그린피, 홀수, 연락처, GPS 라운드 기록. 무료 PWA.">
 <meta name="keywords" content="골프장,전국 골프장,골프장 비교,그린피,골프장 거리,골프장 찾기,SmartGolf">
-<meta property="og:title" content="SmartGolf — 전국 571개 골프장 비교·GPS 라운드">
-<meta property="og:description" content="전국 571개 골프장을 공공데이터 기반으로 비교. 실좌표 거리, 그린피, 홀수.">
+<meta property="og:title" content="SmartGolf — 전국 547개 골프장 비교·GPS 라운드">
+<meta property="og:description" content="전국 547개 골프장을 공공데이터 기반으로 비교. 실좌표 거리, 그린피, 홀수.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="SmartGolf — 전국 571개 골프장 비교·GPS 라운드">
-<meta name="twitter:description" content="전국 571개 골프장을 공공데이터 기반으로 비교. 실좌표 거리, 그린피, 홀수.">
+<meta name="twitter:title" content="SmartGolf — 전국 547개 골프장 비교·GPS 라운드">
+<meta name="twitter:description" content="전국 547개 골프장을 공공데이터 기반으로 비교. 실좌표 거리, 그린피, 홀수.">
 <link rel="stylesheet" href="icons.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -184,7 +184,7 @@ body { font-family: 'Segoe UI', -apple-system, sans-serif; background: var(--bg)
 
 /* Map */
 #map-section { max-width: 1400px; margin: 0 auto; padding: 0 20px 16px; display: none; }
-#map { width: 100%; height: 450px; border-radius: var(--radius); box-shadow: var(--shadow); }
+#map { width: 100%; height: 450px; border-radius: var(--radius); box-shadow: var(--shadow); position: relative; z-index: 0; isolation: isolate; } /* 지도 조각(z 400)이 위에 뜨는 창(내정보 등)을 덮지 않게 */
 
 /* Results */
 .results-section { max-width: 1400px; margin: 0 auto; padding: 0 20px 20px; }
@@ -285,7 +285,7 @@ body { font-family: 'Segoe UI', -apple-system, sans-serif; background: var(--bg)
 .modal-btn-primary:hover { background: var(--primary-dark); }
 
 /* Mini map in modal */
-#modal-map { width: 100%; height: 200px; border-radius: 8px; margin: 10px 0; }
+#modal-map { width: 100%; height: 200px; border-radius: 8px; margin: 10px 0; position: relative; z-index: 0; isolation: isolate; }
 
 /* Pagination */
 .pagination { display: flex; justify-content: center; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
@@ -808,7 +808,7 @@ body.sg44-tighter .results-header { margin-bottom: 2px; }
 </style>
 <style id="sgMobile0924">
 /* 2026-09-24 폰 화면 수선 — 폭 760px 이하 전용(PC 화면 무변경).
-   병석님 폰(412px·시스템 글자 약 1.7배)에서 글자를 줄이지 않고 배치가 버티게 한다.
+   폰(412px·시스템 글자 약 1.7배)에서 글자를 줄이지 않고 배치가 버티게 한다.
    뒤에 붙는 패치 스타일(v22~v27)보다 이기도록 'html body' 로 시작한다. */
 @media (max-width: 760px) {
   html body { word-break: keep-all; overflow-wrap: anywhere; }
@@ -870,7 +870,7 @@ body.sg44-tighter .results-header { margin-bottom: 2px; }
   <div class="header-inner">
     <div class="logo"><i class="fas fa-golf-ball-tee"></i> Smart<span>Golf</span> <span style="font-size:10px;opacity:0.7;font-weight:400">v45.0</span></div>
     <div class="header-stats">
-      <div class="header-stat"><i class="fas fa-flag"></i> <span id="total-count">571</span>개 골프장</div>
+      <div class="header-stat"><i class="fas fa-flag"></i> <span id="total-count">547</span>개 골프장</div>
       <div class="header-stat"><i class="fas fa-won-sign"></i> 그린피 2026-03 기준</div>
       <div class="header-stat"><i class="fas fa-map-marker-alt"></i> GPS 거리계산</div>
     </div>
@@ -1163,7 +1163,7 @@ body.sg44-tighter .results-header { margin-bottom: 2px; }
   <div class="footer-grid">
     <div class="footer-col">
       <h4><i class="fas fa-golf-ball-tee"></i> SmartGolf v45.0</h4>
-      <p>전국 571개 골프장을 한눈에.<br>클럽매니저, 스코어카드, AI추천,<br>라운드리포트, 피트니스까지.</p>
+      <p>전국 547개 골프장을 한눈에.<br>클럽매니저, 스코어카드, AI추천,<br>라운드리포트, 피트니스까지.</p>
     </div>
     <div class="footer-col">
       <h4><i class="fas fa-chart-line"></i> 통계</h4>
@@ -1374,11 +1374,16 @@ function showSkeleton() {
 
 // Format price
 function fmtPrice(v) {
-  if (!v || v <= 0) return '-';
+  if (!v || v <= 0) return '가격 미확인';
   return (v/10000).toFixed(v % 10000 === 0 ? 0 : 1) + '만';
 }
+// 잔디: 데이터 값('조선'·'양잔디')을 화면에서는 '조선잔디'·'양잔디'로
+function turfName(g) {
+  if (!g) return '';
+  return /잔디$/.test(g) ? g : g + '잔디';
+}
 function fmtPriceFull(v) {
-  if (!v || v <= 0) return '-';
+  if (!v || v <= 0) return '가격 미확인';
   return v.toLocaleString() + '원';
 }
 
@@ -1771,7 +1776,7 @@ function renderResults() {
         ${c.r ? `<span class="badge badge-region">${c.r} ${c.c||''}</span>` : ''}
         ${c.closed ? `<span class="badge badge-closed" title="폐업 확인일 ${c.closed}">폐업</span>` : ''}
         ${c.t ? `<span class="badge badge-type">${c.t}</span>` : ''}
-        ${c.g ? `<span class="badge badge-grass"${c.g_src==='conflict'?' title="자료마다 잔디 정보가 달라요"':''}>${c.g}${c.g_src==='conflict'?' · 확인 중':''}</span>` : ''}
+        ${c.g ? `<span class="badge badge-grass"${c.g_src==='conflict'?' title="자료마다 잔디 정보가 달라요"':''}>${turfName(c.g)}${c.g_src==='conflict'?' · 확인 중':''}</span>` : ''}
         ${c.h ? `<span class="badge badge-holes">${c.h}홀</span>` : ''}
       </div>
       ${priceHTML}
@@ -1859,8 +1864,9 @@ function updateMapMarkers() {
   const shown = filtered;   // 200개 상한 제거: 전라·경상·제주가 지도에서 누락되던 문제(C-8)
   shown.forEach(c => {
     if (!c.lat || !c.lng) return;
-    const priceLabel = c.weekday > 0 ? ` | ${fmtPrice(c.weekday)}` : '';
-    const popup = `<b>${c.n}</b><br>${c.r} ${c.c||''}${priceLabel}<br>${c.a||''}<br>
+    const priceLabel = ` | ${c.weekday > 0 ? fmtPrice(c.weekday) : '가격 미확인'}`;
+    const turfLabel = c.g ? ` | ${turfName(c.g)}` : '';
+    const popup = `<b>${c.n}</b><br>${c.r} ${c.c||''}${turfLabel}${priceLabel}<br>${c.a||''}<br>
       <a href="https://search.naver.com/search.naver?query=${encodeURIComponent(c.n+' 골프장 예약')}" target="_blank">예약검색</a> |
       <a href="https://map.kakao.com/?q=${encodeURIComponent(c.n+' 골프장')}" target="_blank">카카오맵</a>`;
     const color = '#1a7a3a';
@@ -1897,7 +1903,7 @@ function showDetail(c) {
   const sq = encodeURIComponent(c.n + ' 골프장');
   const bq = encodeURIComponent(c.n + ' 골프장 예약');
 
-  let priceSection = '<div class="modal-row"><div class="modal-label">그린피</div><div class="modal-value" style="color:var(--text-muted)">' + (c.price_conflict ? '요금 다시 확인 중이에요 (자료마다 금액이 달라요). 골프장에 전화로 확인해 주세요.' : '정보 없음') + '</div></div>';
+  let priceSection = '<div class="modal-row"><div class="modal-label">그린피</div><div class="modal-value" style="color:var(--text-muted)">' + (c.price_conflict ? '요금 다시 확인 중이에요 (자료마다 금액이 달라요). 골프장에 전화로 확인해 주세요.' : '가격 미확인 — 이 골프장의 요금 자료가 아직 없어요. 골프장에 확인해 주세요.') + '</div></div>';
   if (c.weekday > 0 || c.weekend > 0 || c.holiday > 0) {
     priceSection = `
       <div class="modal-row"><div class="modal-label">그린피</div><div class="modal-value">
@@ -1927,7 +1933,7 @@ function showDetail(c) {
   document.getElementById('modalBody').innerHTML = `
     <div class="modal-row"><div class="modal-label">지역</div><div class="modal-value">${c.r} ${c.c||''}</div></div>
     ${c.t ? `<div class="modal-row"><div class="modal-label">종류</div><div class="modal-value">${c.t}</div></div>` : ''}
-    ${c.g ? `<div class="modal-row"><div class="modal-label">잔디</div><div class="modal-value">${c.g}<div style="font-size:12px;color:var(--text-muted)">${c.g_src==='conflict' ? '자료마다 다르게 적혀 있어요('+c.g_conflict.join('·')+'). 확인 중이에요.' : '모아 둔 목록 기준이에요. 골프장 공식 확인 전이에요.'}</div></div></div>` : ''}
+    ${c.g ? `<div class="modal-row"><div class="modal-label">잔디</div><div class="modal-value">${turfName(c.g)}${c.parts && c.parts.some(p=>p.g) && c.g_src==='conflict' ? ' ('+c.parts.map(p=>p.t+' '+turfName(p.g)).join(' · ')+')' : ''}<div style="font-size:12px;color:var(--text-muted)">${c.g_src==='conflict' ? '자료마다 다르게 적혀 있어요('+c.g_conflict.map(turfName).join('·')+'). 확인 중이에요.' : '모아 둔 목록 기준이에요. 골프장 공식 확인 전이에요.'}</div></div></div>` : ''}
     ${c.h ? `<div class="modal-row"><div class="modal-label">홀수</div><div class="modal-value">${c.h}홀${c.parts && c.parts.length>1 ? ' ('+c.parts.map(p=>p.t+' '+p.h+'홀').join(' + ')+')' : ''}</div></div>` : ''}
     ${priceSection}
     ${travelSection}
@@ -1984,7 +1990,7 @@ function showDetail(c) {
       return `<div class="recommend-card" data-name="${rcSafe}">
         <div class="rc-name">${rc.n}</div>
         <div class="rc-meta">${rc.r} ${rc.c||''} &middot; ${rc.t||''} &middot; ${rc.h||'?'}홀</div>
-        <div class="rc-price">${rc.weekday > 0 ? fmtPrice(rc.weekday) : '가격 정보 없음'}</div>
+        <div class="rc-price">${rc.weekday > 0 ? fmtPrice(rc.weekday) : '가격 미확인'}</div>
       </div>`;
     }).join('');
     recContainer.querySelectorAll('.recommend-card').forEach(card => {
@@ -2122,7 +2128,7 @@ document.getElementById('compareGo').addEventListener('click', () => {
     ['지역', c => `${c.r} ${c.c||''}`],
     ['종류', c => c.t || '-'],
     ['홀수', c => c.h ? c.h + '홀' : '-'],
-    ['잔디', c => c.g || '-'],
+    ['잔디', c => c.g ? turfName(c.g) : '확인 전'],
     ['주중 그린피', c => fmtPriceFull(c.weekday)],
     ['주말 그린피', c => fmtPriceFull(c.weekend)],
     ['카트비', c => fmtPriceFull(c.cart)],
@@ -2646,7 +2652,7 @@ document.getElementById('dashOverlay').addEventListener('click', e => {
 function showOnboarding() {
   if (localStorage.getItem('sg_onboarded')) return;
   const steps = [
-    { icon: '&#9971;', title: 'SmartGolf에 오신 것을 환영합니다!', text: '전국 571개 골프장의 가격, 거리, 홀수를 한눈에 비교하세요.' },
+    { icon: '&#9971;', title: 'SmartGolf에 오신 것을 환영합니다!', text: '전국 547개 골프장의 가격, 거리, 홀수를 한눈에 비교하세요.' },
     { icon: '&#128205;', title: 'GPS 거리 계산', text: '출발지를 입력하거나 GPS 버튼을 눌러 모든 골프장까지의 실제 운전시간을 확인하세요.' },
     { icon: '&#128200;', title: '그린피 비교', text: '주중·주말·공휴일 그린피를 나란히 비교하고 가격순으로 정렬할 수 있습니다.' },
     { icon: '&#127783;&#65039;', title: '날씨 예보', text: '골프장 상세 페이지에서 7일 날씨를 확인하고 라운딩 적합 여부를 판단하세요.' },
@@ -2771,7 +2777,7 @@ renderRecentlyViewed();
 // setTimeout(showOnboarding, 1500);
 </script>
 <!-- 화면 스크립트 24개를 하나로 묶음(tools/build.py). 원본 파일은 저장소에 그대로 둠. -->
-<script src="app.bundle.js?v=20261204" defer></script>
+<script src="app.bundle.js?v=20261205" defer></script>
 <!-- 폰 뒤로가기(◁) 한 단계 되돌리기 — hub-back 배선 (2026-09-14) -->
 <script>
 /* 모달·지도가 열리면 히스토리에 가짜 칸을 하나 쌓고, ◁ 가 오면 그 화면만 닫는다.

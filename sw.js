@@ -3,13 +3,13 @@
    1) HTML에 패치 스크립트를 강제 주입하던 코드 제거 — index.html에서 정리한
       유령 스크립트(v10~v21)를 다시 꽂아 404를 만들고 있었다. 주입 없이 원문 그대로 준다.
    2) 신규 sg_round.js(GPS 라운드)를 자산 목록에 추가. */
-const CACHE_NAME = 'smartgolf-v58';
+const CACHE_NAME = 'smartgolf-v59';
 const ASSETS = [
   './',
   './index.html',
   './icons.css',
   './hub-back.js',
-  './app.bundle.js?v=20261204', './v45_privacy.js',
+  './app.bundle.js?v=20261205', './v45_privacy.js',
   './courses_enriched.json',
   './manifest.json'
 ];

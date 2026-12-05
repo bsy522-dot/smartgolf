@@ -305,7 +305,7 @@ $('rouletteSpin').addEventListener('click', function(){
       setTimeout(tick, speed);
     } else {
       setTimeout(function(){
-        var p = winner.weekday > 0 ? (winner.weekday/10000).toFixed(0)+'만원' : '-';
+        var p = winner.weekday > 0 ? (winner.weekday/10000).toFixed(0)+'만원' : '가격 미확인';
         result.innerHTML = '<h3><i class="fas fa-golf-ball-tee"></i> '+winner.n+'</h3><div class="rr-meta">'+winner.r+' | '+(winner.t||'정보 없음')+(winner.h?' | '+winner.h+'홀':'')+' | 주중 '+p+'</div>';
         result.style.display = 'block';
         result.style.cursor = 'pointer';

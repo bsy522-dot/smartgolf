@@ -1,7 +1,7 @@
 {
   "name": "SmartGolf - 전국 골프장 파인더",
   "short_name": "SmartGolf",
-  "description": "전국 585개 골프장 검색, AI맞춤추천, 스윙템포탭측정기Canvas620x400, 라운드준비도체크리스트Canvas620x400, 개인코스리뷰기록기Canvas640x400, 라운드복기일지Canvas620x400, 연습세션로거Canvas620x400, 라운드목표트래커Canvas640x400, 클럽가방구성기Canvas620x400, 종합월간셀프진단Canvas620x400, Golf IQ v26 15문항, 업적377개, SFX380종",
+  "description": "전국 547개 골프장을 거리·그린피·홀수·잔디로 비교하고 GPS 라운드를 기록하는 골프 앱",
   "lang": "ko",
   "categories": [
     "sports",

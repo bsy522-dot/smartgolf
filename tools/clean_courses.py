@@ -114,7 +114,8 @@ def merge(group):
         if x["t"] not in types:
             types.append(x["t"])
     base["types"] = types
-    base["parts"] = [{"t": x["t"], "h": x["h"]} for x in group]
+    # 잔디는 합치기 전 행마다 따로 적혀 있다 → 홀 구성마다 함께 남긴다(합친 뒤에도 잔디 자료가 빠지지 않게)
+    base["parts"] = [{"t": x["t"], "h": x["h"], "g": x["g"]} for x in group]
     base["h"] = sum(x["h"] for x in group)
     base["t"] = "·".join(types)
     turfs = {x["g"] for x in group}
